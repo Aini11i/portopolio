@@ -1,0 +1,8 @@
+node_modules/
+.vite/
+*.log
+
+.guestbook.json
+.env*
+node_modules/
+dist/
