@@ -63,7 +63,7 @@ const skillSlugs={'draw.io':'diagramsdotnet','Jira':'jira','Python':'python','Fl
 const contact=ref({name:'',email:'',message:''})
 const contactEndpoint=computed(()=>profile.formEndpoint||'https://formsubmit.co/ajax/'+profile.email)
 const sent=ref(''),contactError=ref(false),chat=ref(null)
-async function sendContact(e){if(contactBusy.value)return;contactBusy.value=true;contactError.value=false;try{const r=await fetch(contactEndpoint.value,{method:'POST',headers:{Accept:'application/json'},body:new FormData(e.target)});const data=await r.json();if(!r.ok||String(data.success)==='false')throw Error();sent.value=contact.value.name.trim();contact.value={name:'',email:'',message:''}}catch{contactError.value=true}finally{contactBusy.value=false}}
+async function sendContact(e){if(contactBusy.value)return;contactBusy.value=true;contactError.value=false;try{const r=await fetch(contactEndpoint.value,{method:'POST',headers:{Accept:'application/json'},body:new FormData(e.target)});const data=await r.json();if(!r.ok||String(data.success)==='false')throw Error(data.message);sent.value=contact.value.name.trim();contact.value={name:'',email:'',message:''}}catch(err){console.error('FormSubmit:',err.message);contactError.value=true}finally{contactBusy.value=false}}
 const guest=ref([]),guestName=ref(''),guestText=ref(''),guestStatus=ref(''),guestBusy=ref(false),guestAvailable=ref(false)
 const bubbles=computed(()=>[...guest.value].reverse())
 const animals=['🐰','🐱','🐶','🐻','🐼','🐨','🦊','🐹','🐭','🐥','🐣','🐤','🐧','🦉','🦄','🐯','🦁','🐮','🐷','🐸','🐵','🦋','🐝','🐞','🐢','🐳','🐬','🐠','🐙','🦭','🦦','🦔','🦥','🦩','🦢','🌸','🌷','🌻','🌼','🌹','🍀','🍓','🍒','🍑','🍉','🥑','🍰','🧁','🍩','🍪','🍭','🧋','🎀','🧸','🌙','⭐','🌈','☁️']
